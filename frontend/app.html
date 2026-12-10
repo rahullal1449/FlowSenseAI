@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — FlowSenseAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="app-3d-canvas" class="ambient-3d-canvas" aria-hidden="true"></canvas>
+  <header class="app-topbar-shell">
+    <div class="container app-header-row">
+      <div style="display:flex;align-items:center;gap:1.15rem;">
+        <a href="index.html" class="brand" aria-label="FlowSenseAI Home">
+          <span class="brand-mark" id="app-brand-icon"></span>
+          <span>FlowSenseAI</span>
+        </a>
+
+        <label class="top-search-pill" aria-label="Quick module jump">
+          <span id="search-icon-slot"></span>
+          <input id="quick-jump-input" type="search" placeholder="Search health views..." list="flowsense-views-list" />
+          <datalist id="flowsense-views-list">
+            <option value="Dashboard"></option>
+            <option value="Cycle Tracker"></option>
+            <option value="Symptoms"></option>
+            <option value="Predictions & ML"></option>
+            <option value="PCOS Awareness"></option>
+            <option value="Wellness"></option>
+            <option value="Safety & SOS"></option>
+            <option value="Health Reports"></option>
+            <option value="Settings & Privacy"></option>
+          </datalist>
+        </label>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:0.55rem;">
+        <button type="button" class="btn btn-sos btn-sm" id="sos-quick-btn" title="Emergency SOS Alert">SOS</button>
+        <button type="button" class="btn btn-header-solid btn-sm" id="quick-log-cycle-btn">+ Log Period</button>
+        <button type="button" class="btn btn-header-ghost btn-sm" id="quick-log-symptom-btn">+ Log Symptom</button>
+
+        <div class="user-pill" title="Signed-in profile">
+          <span class="user-avatar-badge" id="user-avatar-initial">F</span>
+          <span id="user-display-name">Loading...</span>
+        </div>
+
+        <button type="button" class="btn btn-header-ghost btn-sm" id="logout-btn" title="Sign Out">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="app-nav-strip">
+      <div class="container">
+        <nav class="app-nav-pills" id="sidebar-nav" aria-label="Application Modules">
+          <button type="button" class="nav-item active" data-view="dashboard"><span data-nav-icon="chart"></span>Dashboard</button>
+          <button type="button" class="nav-item" data-view="cycles"><span data-nav-icon="calendar"></span>Cycle Tracker</button>
+          <button type="button" class="nav-item" data-view="symptoms"><span data-nav-icon="activity"></span>Symptoms</button>
+          <button type="button" class="nav-item" data-view="predictions"><span data-nav-icon="sparkles"></span>Predictions &amp; ML</button>
+          <button type="button" class="nav-item" data-view="pcos"><span data-nav-icon="book"></span>PCOS Awareness</button>
+          <button type="button" class="nav-item" data-view="wellness"><span data-nav-icon="leaf"></span>Wellness &amp; Meds</button>
+          <button type="button" class="nav-item" data-view="sos"><span data-nav-icon="shield"></span>Safety &amp; SOS</button>
+          <button type="button" class="nav-item" data-view="reports"><span data-nav-icon="fileText"></span>Health Reports</button>
+          <button type="button" class="nav-item" data-view="settings"><span data-nav-icon="settings"></span>Settings</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <div id="subview-header" class="hidden" style="margin-bottom:1.15rem;">
+      <h1 id="view-title" style="margin:0;font-size:1.5rem;">Dashboard</h1>
+      <p id="view-subtitle" style="margin:0.2rem 0 0;font-size:0.88rem;color:var(--muted);"></p>
+      <span id="user-display-email" class="sr-only"></span>
+    </div>
+
+    <div id="global-toast" class="alert alert-success hidden" role="status" style="margin-bottom:1rem;"></div>
+    <div id="global-error" class="alert alert-error hidden" role="alert" style="margin-bottom:1rem;"></div>
+
+    <div id="view-container">
+      <div class="loading-state"><span class="spinner"></span><span>Loading your FlowSenseAI workspace...</span></div>
+    </div>
+  </main>
+
+  <!-- Reusable Confirmation / Edit Modal -->
+  <dialog id="app-modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <h3 id="modal-title" style="margin:0;">Modal</h3>
+      <button type="button" class="btn btn-secondary btn-sm" id="modal-close-btn" aria-label="Close modal">Close</button>
+    </div>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

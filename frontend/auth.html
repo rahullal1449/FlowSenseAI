@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — FlowSenseAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="auth-3d-canvas" class="ambient-3d-canvas" aria-hidden="true"></canvas>
+  <main class="auth-shell">
+    <section class="card auth-card view-enter">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" id="auth-brand-icon"></span>
+          <span>FlowSenseAI</span>
+        </a>
+        <a href="index.html" class="btn btn-secondary btn-sm">Back Home</a>
+      </div>
+
+      <p class="kpi-sub" style="margin-top:0;margin-bottom:1.1rem;">
+        Understand Your Cycle. Understand Your Health.
+      </p>
+
+      <div class="tab-switcher" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="tab-btn active" id="tab-login" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="tab-btn" id="tab-register" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <div id="auth-alert" class="alert alert-error hidden" role="alert" style="margin-bottom:1rem;"></div>
+
+      <form id="login-form" class="form-stack" novalidate>
+        <div class="field">
+          <label for="login-email">Email Address</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-submit">Sign In</button>
+      </form>
+
+      <form id="register-form" class="form-stack hidden" novalidate>
+        <div class="field">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Maya Patel" />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email Address</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters" />
+          <span class="field-hint">Stored securely using bcrypt hashing. Minimum 8 characters.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="register-submit">Create Account</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

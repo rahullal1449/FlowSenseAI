@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowSenseAI — Understand Your Cycle. Understand Your Health.</title>
+  <meta name="description" content="FlowSenseAI is a privacy-first, AI/ML-powered women's menstrual health monitoring platform for personalized cycle tracking, symptom analytics, and explainable predictions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="FlowSenseAI Home">
+        <span class="brand-mark" id="brand-icon"></span>
+        <span>FlowSenseAI</span>
+      </a>
+
+      <nav class="nav-links" id="landing-nav" aria-label="Primary Navigation">
+        <a href="#cycle-phases">Cycle Phases</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#ml-insights">ML Insights</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="auth.html?mode=login" class="btn btn-header-ghost btn-sm" id="nav-login-btn">Sign In</a>
+        <a href="auth.html?mode=register" class="btn btn-header-solid btn-sm" id="nav-register-btn">Get Started</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="badge badge-blush">Women's Menstrual Health &amp; Wellness Platform</span>
+          <h1>Understand Your Cycle.<br /><span class="text-gradient">Understand Your Health.</span></h1>
+          <p class="lead">
+            Designed around women's real physiological rhythms, FlowSenseAI pairs effortless cycle and symptom tracking with explainable machine learning—giving you clarity across every phase while keeping your health records strictly private.
+          </p>
+          <div class="hero-cta">
+            <a href="auth.html?mode=register" class="btn btn-primary">Create Your Account</a>
+            <a href="auth.html?mode=login" class="btn btn-secondary">Sign In to Dashboard</a>
+            <a href="#cycle-phases" class="btn btn-soft">Explore Cycle Phases</a>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.35rem;">
+            <span class="badge badge-sage">No 28-Day Assumptions</span>
+            <span class="badge badge-lavender">Explainable MAE &amp; RMSE</span>
+            <span class="badge badge-blush">PCOS Awareness Support</span>
+          </div>
+        </div>
+
+        <div class="hero-media-card reveal">
+          <img
+            src="assets/hero-women-wellness.jpg"
+            alt="Three diverse women surrounded by botanical leaves representing community, support, and menstrual cycle harmony"
+            class="hero-illustration"
+          />
+          <div class="hero-floating-chip">
+            <div>
+              <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;color:var(--rose);letter-spacing:0.04em;">Adaptive Cycle Ring</div>
+              <div style="font-weight:700;font-size:0.95rem;color:var(--charcoal);">Live Forecast + Uncertainty Range</div>
+            </div>
+            <span class="badge badge-sage">MAE &amp; RMSE</span>
+          </div>
+          <div class="hero-caption-grid">
+            <div class="card card-blush" style="padding:0.85rem;">
+              <div class="kpi-label">Built for Real Cycles</div>
+              <div style="font-weight:700;margin-top:0.2rem;color:var(--charcoal);">Personalized Intervals</div>
+              <div class="kpi-sub">Adapts to regular &amp; irregular patterns</div>
+            </div>
+            <div class="card card-lavender" style="padding:0.85rem;">
+              <div class="kpi-label">Responsible Insights</div>
+              <div style="font-weight:700;margin-top:0.2rem;color:var(--charcoal);">Estimated vs Confirmed</div>
+              <div class="kpi-sub">Transparent uncertainty windows</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cycle-phases" class="section" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-blush">Women's Cyclical Physiology</span>
+          <h2>Follow all four phases of your menstrual cycle</h2>
+          <p>Every woman's rhythm is unique. FlowSenseAI estimates where you are in your cycle from your own logged history and connects symptoms and self-care to each phase.</p>
+        </div>
+
+        <div class="phase-strip">
+          <article class="phase-pill-card menstrual reveal">
+            <span class="badge badge-blush">Phase 1</span>
+            <h3 style="margin:0.65rem 0 0.35rem;">Menstrual</h3>
+            <p class="kpi-sub" style="margin:0;">Period bleeding days. Track flow duration, cramping, and fatigue while prioritizing rest, warmth, and iron-rich nourishment.</p>
+          </article>
+
+          <article class="phase-pill-card follicular reveal">
+            <span class="badge badge-sage">Phase 2</span>
+            <h3 style="margin:0.65rem 0 0.35rem;">Follicular</h3>
+            <p class="kpi-sub" style="margin:0;">Post-period renewal as estrogen rises. Many women notice steadier energy, clearer focus, and comfortable momentum for movement.</p>
+          </article>
+
+          <article class="phase-pill-card ovulatory reveal">
+            <span class="badge badge-lavender">Phase 3</span>
+            <h3 style="margin:0.65rem 0 0.35rem;">Ovulatory Window</h3>
+            <p class="kpi-sub" style="margin:0;">Mid-cycle estimated ovulation and fertile window derived from your personal cycle length—always clearly labeled as an estimate.</p>
+          </article>
+
+          <article class="phase-pill-card luteal reveal">
+            <span class="badge badge-sage">Phase 4</span>
+            <h3 style="margin:0.65rem 0 0.35rem;">Luteal</h3>
+            <p class="kpi-sub" style="margin:0;">Pre-period transition where bloating, mood shifts, or headaches can appear. Track patterns over months to spot what helps you feel grounded.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-lavender">Core Modules</span>
+          <h2>Six integrated modules for women's menstrual health</h2>
+          <p>Backed by a modular FastAPI, Scikit-learn, and MongoDB Atlas architecture for reliability, clarity, and privacy.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card module-card-rose reveal">
+            <div class="icon-box icon-blush" data-icon="calendar"></div>
+            <span class="badge badge-blush" style="margin-bottom:0.5rem;">01. Smart Cycle Tracker</span>
+            <h3>Period &amp; Cycle Calendar</h3>
+            <p class="kpi-sub">Period start/end logging, automatic cycle length and duration calculations, interactive calendar, current phase estimation, and next period/ovulation windows.</p>
+          </article>
+
+          <article class="card module-card-lavender reveal">
+            <div class="icon-box icon-lavender" data-icon="sparkles"></div>
+            <span class="badge badge-lavender" style="margin-bottom:0.5rem;">02. ML Prediction Engine</span>
+            <h3>Forecasting &amp; Uncertainty</h3>
+            <p class="kpi-sub">Personalized next-period forecasting, cycle-length and variability analysis, confidence &amp; uncertainty ranges, holdout MAE/RMSE evaluation, and prediction history.</p>
+          </article>
+
+          <article class="card module-card-sage reveal">
+            <div class="icon-box icon-sage" data-icon="activity"></div>
+            <span class="badge badge-sage" style="margin-bottom:0.5rem;">03. Intelligent Symptom Tracker</span>
+            <h3>Patterns &amp; Comparisons</h3>
+            <p class="kpi-sub">Log cramps, headache, fatigue, acne, bloating, mood, and energy with 1–5 severity, recurring phase pattern identification, and 30-day historical comparisons.</p>
+          </article>
+
+          <article class="card module-card-sage reveal">
+            <div class="icon-box icon-sage" data-icon="leaf"></div>
+            <span class="badge badge-sage" style="margin-bottom:0.5rem;">04. Personalized Wellness Insights</span>
+            <h3>Phase &amp; Symptom Guidance</h3>
+            <p class="kpi-sub">Cycle-phase and symptom-based educational guidance covering nutrition, hydration, sleep, and gentle movement tailored to your recorded history.</p>
+          </article>
+
+          <article class="card module-card-rose reveal">
+            <div class="icon-box icon-blush" data-icon="book"></div>
+            <span class="badge badge-blush" style="margin-bottom:0.5rem;">05. PCOS Awareness &amp; Screening</span>
+            <h3>Educational Self-Assessment</h3>
+            <p class="kpi-sub">Educational questionnaire, observed cycle irregularity indicators, self-reported symptom notes, and guidance on when to consult a doctor—never a diagnostic tool.</p>
+          </article>
+
+          <article class="card module-card-lavender reveal">
+            <div class="icon-box icon-lavender" data-icon="fileText"></div>
+            <span class="badge badge-lavender" style="margin-bottom:0.5rem;">06. Health Analytics &amp; Reports</span>
+            <h3>Charts &amp; Data Exports</h3>
+            <p class="kpi-sub">Monthly cycle summaries, symptom frequency charts, cycle variability visualizations, historical insights, and downloadable JSON/CSV personal reports.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container grid-2" style="align-items:center;">
+        <div class="hero-media-card" style="padding:0.85rem;">
+          <img
+            src="assets/women-wellness-care.jpg"
+            alt="Woman holding warm herbal tea surrounded by lunar cycle harmony arcs and sage botanical leaves"
+            class="hero-illustration"
+          />
+        </div>
+        <div>
+          <span class="badge badge-blush">Designed for Women's Real Lives</span>
+          <h2 style="margin:0.65rem 0;">Supportive tracking from regular rhythms to PCOS awareness</h2>
+          <p style="color:var(--muted);">
+            Whether your cycles are predictable, shifting with stress, or noticeably irregular, FlowSenseAI treats your history with respect. Incomplete entries are flagged gently, long gaps aren't hidden, and educational resources help you prepare informed questions for your clinician.
+          </p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+            <a href="auth.html?mode=register" class="btn btn-primary">Start Tracking Free</a>
+            <a href="#ml-insights" class="btn btn-blush">See How Predictions Work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-sage">How It Works</span>
+          <h2>From daily check-ins to explainable insights</h2>
+          <p>Three transparent steps designed around real female cycle variability.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge badge-blush">Step 1</span>
+            <h3 style="margin-top:0.75rem;">Record Dates &amp; Symptoms</h3>
+            <p class="kpi-sub">Log period start and end dates plus daily symptoms and wellness habits. Backend validation prevents overlapping or duplicate dates.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-lavender">Step 2</span>
+            <h3 style="margin-top:0.75rem;">Adaptive Baseline &amp; ML</h3>
+            <p class="kpi-sub">With 1–3 cycles, FlowSenseAI computes a personalized statistical baseline. With 4+ intervals, it evaluates regression models on holdout splits.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-sage">Step 3</span>
+            <h3 style="margin-top:0.75rem;">Review &amp; Export Reports</h3>
+            <p class="kpi-sub">Inspect cycle length trends, monthly symptom summaries, uncertainty windows, and exportable reports ready for personal or clinical review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ml-insights" class="section section-plum-dark">
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <span class="badge badge-lavender">Responsible AI &amp; Machine Learning</span>
+          <h2 style="margin:0.65rem 0;">Models that explain their limits</h2>
+          <p>
+            Many trackers silently assume every woman has a 28-day cycle. FlowSenseAI explicitly separates <strong>confirmed dates</strong> from <strong>estimated windows</strong>, reports empirical <strong>MAE and RMSE</strong> on chronological holdout tests, and falls back to a statistical baseline whenever personal history is limited or irregular.
+          </p>
+        </div>
+        <div class="card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);color:var(--white);">
+          <h3 style="margin-top:0;color:var(--white);">What FlowSenseAI Reports</h3>
+          <ul style="margin:0;padding-left:1.2rem;display:grid;gap:0.55rem;font-size:0.93rem;color:#F3E2E7;">
+            <li><strong>Status transparency:</strong> Insufficient data vs. statistical baseline vs. ML regression.</li>
+            <li><strong>Uncertainty window:</strong> Predicted date range scaled by your own historical variance and MAE.</li>
+            <li><strong>No medical claims:</strong> Correlations are never presented as diagnoses or clinical validation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-sage">Privacy &amp; Security</span>
+          <h2>Your menstrual health data stays yours</h2>
+          <p>Built with strict user-scoped authorization and zero external health-data sharing.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="icon-box icon-sage" data-icon="shield"></div>
+            <h4>Strict Access Control</h4>
+            <p class="kpi-sub">Bcrypt password hashing and JWT authentication ensure every query is scoped strictly to your verified account.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box icon-lavender" data-icon="shield"></div>
+            <h4>Encrypted Atlas Storage</h4>
+            <p class="kpi-sub">Application records are stored in MongoDB Atlas over TLS with environment-managed credentials.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box icon-blush" data-icon="download"></div>
+            <h4>One-Click Data Export</h4>
+            <p class="kpi-sub">Download your cycles, symptoms, predictions, and wellness logs anytime in JSON or CSV.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box icon-sage" data-icon="trash"></div>
+            <h4>Permanent Deletion</h4>
+            <p class="kpi-sub">Delete individual logs or erase your entire account and all health records immediately from Settings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section" style="background:var(--white);border-top:1px solid var(--border);">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header">
+          <span class="badge badge-blush">FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Why doesn't FlowSenseAI predict my period after logging just one cycle?</summary>
+            <p>A single period start date gives no personal cycle length interval. Rather than guessing 28 days, FlowSenseAI waits until at least two period start dates are logged before computing a personalized estimate.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When does the Machine Learning regression model activate?</summary>
+            <p>Once you have 4 or more valid completed cycle intervals (between 15 and 90 days), the engine builds lag and rolling features, evaluates Linear Regression and Random Forest on a chronological holdout split using MAE and RMSE, and selects the best performer—or keeps the statistical baseline if simpler is more accurate.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can FlowSenseAI diagnose PCOS or replace a doctor?</summary>
+            <p>No. FlowSenseAI is an educational monitoring and pattern-tracking platform. Its PCOS awareness section provides reliable general information and lets you record observations to discuss with a clinician, without generating diagnostic claims or risk scores.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I export or delete my health records?</summary>
+            <p>Yes. You can export your full history as JSON or CSV at any time, toggle whether personal notes appear in exports, and permanently delete your account and all associated MongoDB records.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="brand">
+        <span class="brand-mark" id="footer-brand-icon"></span>
+        <div>
+          <div>FlowSenseAI</div>
+          <div style="font-size:0.8rem;font-weight:500;color:#DCE5E0;">Understand Your Cycle. Understand Your Health.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#cycle-phases">Cycle Phases</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#ml-insights">ML Insights</a>
+        <a href="#privacy">Privacy</a>
+        <a href="auth.html?mode=login">Sign In</a>
+        <a href="auth.html?mode=register">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>
